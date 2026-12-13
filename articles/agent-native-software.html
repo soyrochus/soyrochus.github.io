@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Sculta and the emergence of agent-native software: semantic domain engines, the changing role of the interface, and opportunities for new applications.">
+<title>When the interface stops being the application — Agent-native software</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;500;700&display=swap');
+:root{--ink:#17243a;--muted:#52647a;--bg:#f4f6fb;--paper:#fff;--line:#dce4ef;--blue:#245bce;--bluep:#e7efff;--teal:#007e70;--tealp:#ddf6f0;--purple:#7350b9;--purplep:#f0e9ff;--orange:#a65108;--orangep:#fff0d9;--rose:#ae3e63;--rosep:#fce7ee;--shadow:0 12px 36px #263e6510;--radius:24px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:82px}body{margin:0;font:400 16px/1.62 Ubuntu,'Segoe UI',system-ui,sans-serif;color:var(--ink);background:var(--bg)}a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}a:focus-visible,summary:focus-visible{outline:3px solid #2966df;outline-offset:4px}p{margin:.5em 0 1em}h1,h2,h3,h4{line-height:1.15;letter-spacing:-.025em;margin:0}h1{font-size:clamp(2.65rem,6.6vw,5.4rem);font-weight:700;max-width:760px}h2{font-size:clamp(2rem,4.2vw,3.15rem);font-weight:700}h3{font-size:1.35rem;font-weight:700}h4{font-size:1.08rem}small,.small{font-size:.87rem;color:var(--muted)}code,pre{font-family:'Ubuntu Mono','Cascadia Mono',monospace}code{font-size:.93em}pre{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;margin:0;background:#17243a;color:#dfeaff;padding:1.2rem;border-radius:16px;font-size:.95rem}strong{font-weight:700}.skip{position:absolute;left:8px;top:-100px;background:white;padding:8px;z-index:20}.skip:focus{top:8px}
+header.top{background:#f9fbffef;backdrop-filter:blur(12px);position:sticky;top:0;z-index:10;border-bottom:1px solid var(--line)}.nav{max-width:1240px;margin:auto;padding:12px 30px;display:flex;align-items:center;gap:22px;justify-content:space-between}.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:.94rem;color:var(--ink);white-space:nowrap}.brandmark{width:26px;height:26px;display:grid;grid-template-columns:repeat(2,1fr);gap:3px;transform:rotate(-8deg)}.brandmark i{border-radius:4px;background:var(--blue)}.brandmark i:nth-child(2){background:#24a897}.brandmark i:nth-child(3){background:#a88bdc}.brandmark i:nth-child(4){background:#f5bc5c}.links{display:flex;gap:19px;flex-wrap:wrap;font-size:.85rem;font-weight:500}.links a{color:var(--muted)}.shell{max-width:1200px;margin:0 auto;padding:0 30px}.hero{padding:72px 0 50px;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:32px}.eyebrow{font-size:.76rem;letter-spacing:.13em;text-transform:uppercase;font-weight:700;color:var(--blue);margin:0 0 15px}.hero h1 span{color:var(--blue)}.deck{font-size:1.28rem;line-height:1.52;color:var(--muted);max-width:675px;margin:1.2rem 0}.meta{display:flex;flex-wrap:wrap;gap:15px;align-items:center;font-size:.82rem;color:var(--muted)}.heroart{margin:0}.heroart svg{width:100%;height:auto;display:block}.leadline{height:5px;border-radius:8px;background:linear-gradient(90deg,#3675e9 0 25%,#21a78e 25% 50%,#9c7bd1 50% 75%,#eeb455 75% 100%);margin:0 0 40px}.lede{font-size:1.19rem;max-width:850px;margin:0 auto 30px}.section{padding:54px 0;border-top:1px solid var(--line)}.section-head{display:grid;grid-template-columns:1fr .65fr;gap:30px;align-items:end;margin-bottom:26px}.section-head p{margin:0;color:var(--muted);font-size:1.01rem}.panel{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.wide{grid-column:1/-1}.figure{margin:22px 0}.figure svg{width:100%;height:auto;display:block}figcaption{font-size:.83rem;color:var(--muted);margin:12px 0 0;line-height:1.48}.tag{display:inline-block;font-size:.73rem;font-weight:700;border-radius:30px;padding:4px 10px;background:var(--bluep);color:#224fb3;letter-spacing:.015em}.tag.teal{background:var(--tealp);color:#006d60}.tag.purple{background:var(--purplep);color:#6541a2}.tag.orange{background:var(--orangep);color:#914700}.tag.neutral{background:#edf1f7;color:#52647a}.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0}.kpi{padding:20px;border-radius:20px;background:#fff;border:1px solid var(--line)}.kpi b{display:block;font-size:clamp(1.7rem,3.2vw,2.65rem);letter-spacing:-.045em;line-height:1.15;color:var(--blue)}.kpi:nth-child(2) b{color:var(--teal)}.kpi:nth-child(3) b{color:var(--purple)}.kpi:nth-child(4) b{color:var(--orange)}.kpi span{display:block;margin:7px 0 4px;font-size:.91rem;font-weight:500}.kpi small{display:block}.metricnote{margin:4px 0 22px;color:var(--muted);font-size:.84rem}.source{font-size:.83rem;color:var(--muted)}.source a{font-weight:500}.barrows{display:grid;gap:18px;margin-top:18px}.barhead{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:.88rem;font-weight:500}.barrow{display:grid;grid-template-columns:65px 1fr 82px;gap:8px;align-items:center;font-size:.76rem;line-height:1.5;margin:5px 0}.track{height:9px;background:#edf1f6;border-radius:8px;overflow:hidden}.track i{display:block;height:100%;background:#a7b5ca;border-radius:8px}.track .sculta{background:#168d81}.barrow output{text-align:right;font-variant-numeric:tabular-nums;font-weight:500}.accent{border-left:4px solid var(--teal);padding-left:17px;margin:22px 0;color:var(--muted)}.accent strong{color:var(--ink)}.figurehead{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;gap:10px}.figurehead h3{font-size:1.2rem}.diagram-code{display:grid;grid-template-columns:1fr .9fr;gap:20px;align-items:center}.diagram-code svg{width:100%}.prose{max-width:830px;margin:22px 0}.prose p{font-size:1.05rem}.comparison{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:22px 0}.era{padding:20px;border-radius:20px;background:#fff;border:1px solid var(--line)}.era .num{font-size:.72rem;color:var(--muted);letter-spacing:.09em;text-transform:uppercase}.era h3{margin:9px 0}.era p{font-size:.91rem;margin:10px 0 0;color:var(--muted)}.stack{display:flex;flex-direction:column;gap:6px;margin:14px 0}.stack div{padding:8px 11px;text-align:center;border-radius:10px;font-size:.85rem;font-weight:500;background:#edf1f6;color:#41536d}.stack div:nth-child(1){background:#e2eaff}.stack div:nth-child(2){background:#edf0f6}.era.native{border-color:#a8dbd2;background:#f7fffc}.era.native .stack div:nth-child(2),.era.native .stack div:nth-child(3){background:#d7f3eb;color:#006e62}.stack .arrow{padding:0;background:transparent!important;color:#71849a;font-size:14px;line-height:1}.stack .optional{background:transparent!important;border:1px dashed #9baabc;color:#60728a!important}.principle{min-height:130px;padding:18px;background:#fff;border:1px solid var(--line);border-radius:18px}.principle .icon{width:36px;height:36px;display:grid;place-items:center;border-radius:11px;background:var(--bluep);color:var(--blue);margin-bottom:10px}.principle:nth-child(3n+2) .icon{background:var(--tealp);color:var(--teal)}.principle:nth-child(3n+3) .icon{background:var(--purplep);color:var(--purple)}.icon svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.principle p{margin:7px 0 0;font-size:.89rem;color:var(--muted)}.callout{padding:25px 28px;background:#e8f4ff;border-radius:20px;margin:24px 0;border:1px solid #cfe1f7}.callout p{margin:.65em 0 0}.workflow{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:14px 0}.step{position:relative;padding:16px 13px;border:1px solid var(--line);border-radius:16px;background:#fff}.step:not(:last-child):after{content:'→';position:absolute;right:-13px;top:41%;z-index:2;color:#7587a3;font-size:1.2rem}.step .digit{color:var(--blue);font-size:.77rem;font-weight:700}.step h4{margin:5px 0}.step p{font-size:.82rem;color:var(--muted);margin:0}.step:nth-child(2){background:#f2effc}.step:nth-child(3){background:#e9f8f3}.step:nth-child(4){background:#fff5e5}.step:nth-child(5){background:#e8f1ff}.opp{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.oppitem{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;display:grid;grid-template-columns:42px 1fr;gap:14px}.oppitem .symbol{border-radius:12px;display:grid;place-items:center;width:42px;height:42px;background:var(--bluep);color:var(--blue);font-weight:700;font-size:1.05rem}.oppitem:nth-child(4n+2) .symbol{background:var(--tealp);color:var(--teal)}.oppitem:nth-child(4n+3) .symbol{background:var(--purplep);color:var(--purple)}.oppitem:nth-child(4n+4) .symbol{background:var(--orangep);color:var(--orange)}.oppitem p{margin:6px 0 4px;font-size:.91rem;color:var(--muted)}.oppitem .proof{font-size:.83rem;color:var(--ink)}.bottom-thesis{background:#182c47;color:white;border-radius:28px;padding:35px 36px;margin:30px 0 0;position:relative;overflow:hidden}.bottom-thesis:after{content:'';position:absolute;right:-35px;bottom:-75px;width:200px;height:200px;border:38px solid #6cc3b82a;border-radius:50%;pointer-events:none}.bottom-thesis h2{max-width:870px;font-size:clamp(1.8rem,3.6vw,3rem)}.bottom-thesis p{color:#d2dff0;max-width:740px;margin:16px 0 0}.appendix-intro{padding:20px 24px;border-radius:18px;border:1px solid var(--line);background:#fff;margin:20px 0}.legend{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.category{margin:34px 0 14px;display:flex;align-items:center;gap:12px}.category span{font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500}.catalogue{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.project{padding:20px 22px;background:#fff;border:1px solid var(--line);border-radius:20px;display:flex;flex-direction:column;gap:9px;min-width:0}.project .project-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.project h3 a{color:var(--ink)}.project h3 a:hover{color:var(--blue)}.project .subtitle{font-size:.88rem;color:var(--muted);font-weight:500;margin:0}.project p{font-size:.94rem;margin:0}.project dl{display:grid;grid-template-columns:94px 1fr;column-gap:9px;row-gap:5px;margin:2px 0 0;font-size:.84rem}.project dt{font-weight:700;color:#41546c}.project dd{margin:0;color:var(--muted);overflow-wrap:anywhere}.project .limit{background:#f5f7fb;padding:10px 12px;border-radius:10px;color:#465970;font-size:.84rem}.project .project-links{font-size:.82rem;margin-top:auto;padding-top:5px;display:flex;gap:12px;flex-wrap:wrap}.matrixwrap{overflow-x:auto;border:1px solid var(--line);border-radius:18px;background:#fff}.matrix{width:100%;border-collapse:collapse;min-width:640px;font-size:.86rem}.matrix th,.matrix td{text-align:left;padding:11px 15px;border-bottom:1px solid var(--line);vertical-align:top}.matrix th{background:#eaf0fb;color:#374f71;font-weight:700}.matrix tr:last-child td{border-bottom:0}.matrix td:nth-child(2){font-weight:500}.matrix .yes{color:var(--teal);font-weight:700}.matrix .mixed{color:var(--orange);font-weight:700}.notes{font-size:.9rem;color:var(--muted)}.notes li{margin:6px 0}.refs{display:grid;grid-template-columns:1fr 1fr;gap:6px 22px;list-style:none;padding:0;margin:12px 0}.refs li{font-size:.87rem;overflow-wrap:anywhere}.refs a{font-weight:500}.footer{border-top:1px solid var(--line);padding:24px 0 50px;font-size:.85rem;color:var(--muted)}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}svg text{font-family:Ubuntu,'Segoe UI',system-ui,sans-serif}.mobilehint{display:none}
+@media(max-width:850px){.hero,.section-head,.diagram-code{grid-template-columns:1fr}.hero{padding:44px 0 30px;gap:10px}.heroart{max-width:480px;margin:auto}.grid4,.kpis{grid-template-columns:repeat(2,1fr)}.grid3{grid-template-columns:repeat(2,1fr)}.workflow{grid-template-columns:repeat(3,1fr)}.step:nth-child(3):after{display:none}.links{gap:12px}.section-head{gap:12px}.nav{padding:11px 22px}.shell{padding:0 22px}}
+@media(max-width:570px){body{font-size:15px}.nav{display:block;padding:10px 16px}.links{margin-top:7px;font-size:.78rem;gap:10px}.shell{padding:0 16px}.hero{padding:28px 0 20px}.heroart{max-width:390px}.section{padding:34px 0}.panel{padding:16px}.grid2,.comparison,.opp,.catalogue,.refs{grid-template-columns:1fr}.grid3{grid-template-columns:repeat(2,1fr);gap:8px}.principle{padding:12px}.workflow{grid-template-columns:1fr}.step:not(:last-child):after{display:none}.kpi{padding:14px}.bottom-thesis{padding:24px}.project{padding:17px}.mobilehint{display:block}.barrow{grid-template-columns:55px 1fr 73px}.category{align-items:flex-start;flex-direction:column;gap:5px}}
+@media print{body{background:white;color:#101c30;font-size:11pt}.top{position:static!important;backdrop-filter:none}.links{display:none}.shell{max-width:none;padding:0}.hero{padding:20px 0;grid-template-columns:1.2fr .8fr}.section{padding:20px 0}.panel,.project,.kpi,.era,.principle,.oppitem,.figure,.bottom-thesis{break-inside:avoid;box-shadow:none}.section-head{grid-template-columns:1fr .7fr}.catalogue{grid-template-columns:1fr 1fr}.bottom-thesis{background:#edf2f8;color:#182c47}.bottom-thesis p{color:#384c66}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}a{color:#245bce}h2,h3{break-after:avoid}}
+</style>
+</head>
+<body><a class="skip" href="#article">Skip to article</a>
+<header class="top"><nav class="nav" aria-label="Article navigation"><a class="brand" href="#top"><span class="brandmark" aria-hidden="true"><i></i><i></i><i></i><i></i></span> Software architecture</a><div class="links"><a href="#sculta">Sculta</a><a href="#shift">The shift</a><a href="#opportunities">Opportunities</a><a href="#appendix">Appendix</a><a href="#sources">Sources</a></div></nav></header>
+<main id="article" class="shell"><article id="top">
+<header class="hero"><div><div class="eyebrow">Technology essay · December 2026</div><h1>When the interface stops being <span>the application.</span></h1><p class="deck">Sculta and the emergence of agent-native software: from desktop applications to composable domain engines.</p><div class="meta"><span>13 December 2026</span><span>Architecture · Engineering · Product opportunities</span></div></div>
+<figure class="heroart"><svg viewBox="0 0 480 425" role="img" aria-labelledby="hero-title hero-desc" xmlns="http://www.w3.org/2000/svg"><title id="hero-title">An application decomposes into specialist engines</title><desc id="hero-desc">An abstract desktop window separates into a blue agent interface, a green geometry engine, a purple document engine and an amber rendering engine. These independent components form an interchangeable software stack.</desc><defs><pattern id="dots" width="19" height="19" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#91a6c5" opacity=".4"/></pattern><filter id="shade" x="-20%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#1c3865" flood-opacity=".12"/></filter></defs><rect x="12" y="9" width="454" height="399" rx="33" fill="#e9eef8"/><rect x="12" y="9" width="454" height="399" rx="33" fill="url(#dots)"/><g stroke="#8ea3c4" stroke-width="2" fill="none" stroke-dasharray="5 8"><path d="M234 80 V350"/><path d="M67 214 H416"/></g><g filter="url(#shade)"><rect x="71" y="37" width="335" height="78" rx="16" fill="#3268d7"/><circle cx="105" cy="76" r="17" fill="#ffffff" opacity=".18"/><path d="M96 77l6 6 13-15" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/><text x="135" y="70" fill="#fff" font-size="19" font-weight="700">AI agent</text><text x="135" y="90" fill="#dfeaff" font-size="12">Intent · planning · orchestration</text></g><g filter="url(#shade)"><rect x="36" y="145" width="189" height="105" rx="18" fill="#fff"/><path d="M57 163h147v70H57z" fill="#e0f6ef" rx="8"/><path d="m94 192 36-19 35 19v27l-35 18-36-18z" fill="#2cac9b"/><path d="m94 192 36 18 35-18M130 210v27" stroke="#e8fff9" stroke-width="2" fill="none"/><rect x="255" y="145" width="189" height="105" rx="18" fill="#fff"/><rect x="276" y="163" width="147" height="70" rx="8" fill="#ede6fb"/><rect x="318" y="171" width="61" height="54" rx="6" fill="#a284d8"/><path d="M328 182h31m-31 10h39m-39 10h25m-25 10h32" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g><text x="130" y="268" text-anchor="middle" fill="#006d62" font-size="12" font-weight="700">GEOMETRY</text><text x="349" y="268" text-anchor="middle" fill="#6846a7" font-size="12" font-weight="700">DOCUMENTS</text><g filter="url(#shade)"><rect x="36" y="291" width="189" height="91" rx="18" fill="#fff"/><rect x="58" y="309" width="145" height="53" rx="8" fill="#fff0d8"/><circle cx="171" cy="323" r="8" fill="#e1a74f"/><path d="M66 353l38-28 25 19 23-12 40 21z" fill="#e1a74f" opacity=".9"/><rect x="255" y="291" width="189" height="91" rx="18" fill="#fff"/><rect x="276" y="309" width="147" height="53" rx="8" fill="#e3edff"/><path d="M295 351h109" stroke="#afc4ec" stroke-width="1.5"/><rect x="302" y="337" width="15" height="14" rx="2" fill="#5b8be4"/><rect x="328" y="329" width="15" height="22" rx="2" fill="#5b8be4"/><rect x="354" y="316" width="15" height="35" rx="2" fill="#5b8be4"/><rect x="380" y="324" width="15" height="27" rx="2" fill="#5b8be4"/></g><text x="130" y="398" text-anchor="middle" fill="#92520b" font-size="12" font-weight="700">RENDERING</text><text x="349" y="398" text-anchor="middle" fill="#245bce" font-size="12" font-weight="700">ANALYTICS</text></svg><figcaption>Conceptual illustration: a shared agent operates independent domain engines.</figcaption></figure></header>
+<div class="leadline" aria-hidden="true"></div>
+<p class="lede">A small open-source 3D modelling engine offers an interesting clue about the future of application software. <a href="https://github.com/wrong-nebula/sculta">Sculta</a> is not a new Blender interface. It removes the desktop application from the critical path and gives an AI agent direct control of the modelling engine. The same principle can be applied to documents, presentations, drawing, music and many enterprise systems.</p>
+<section class="section" id="sculta" aria-labelledby="sculta-heading"><div class="section-head"><div><p class="eyebrow">01 / The starting point</p><h2 id="sculta-heading">Sculta: modelling without the modeller</h2></div><p>A compact Rust engine replaces a defined subset of headless Blender workflows. The agent supplies the instructions; the engine performs the geometry.</p></div>
+<div class="grid2"><div class="panel"><div class="figurehead"><h3>What the agent sees</h3><span class="tag teal">Semantic language</span></div><p>Rather than scripting a desktop-oriented object model, an agent can express the intended geometry in a small domain language.</p><pre aria-label="Illustrative Sculta Pipe code"><code>flange = box(4, 2, 0.4)
+  | cut(cyl(0.5, 1))
+  | cut(cyl(0.25, 1),
+        at=[(-1.4,-0.5,0),
+            (-1.4, 0.5,0),
+            ( 1.4,-0.5,0),
+            ( 1.4, 0.5,0)])</code></pre><p class="source">Adapted from the <a href="https://github.com/wrong-nebula/sculta#quickstart">documented quickstart</a>.</p></div>
+<figure class="panel" style="margin:0"><div class="figurehead"><h3>What the engine produces</h3><span class="tag orange">Illustration</span></div><svg viewBox="0 0 460 260" role="img" aria-labelledby="flange-t flange-d" xmlns="http://www.w3.org/2000/svg"><title id="flange-t">Flange with five holes</title><desc id="flange-d">Original schematic top view and isometric representation of a rectangular flange measuring 4 by 2 with thickness 0.4. One central hole has radius 0.5; four smaller holes have radius 0.25. It illustrates the code example, and is not an actual Sculta render.</desc><defs><linearGradient id="metal" x2="1" y2="1"><stop offset="0" stop-color="#b9d1df"/><stop offset="1" stop-color="#6d9bb2"/></linearGradient></defs><rect x="4" y="8" width="452" height="245" rx="15" fill="#f0f5fa"/><g transform="translate(10 5)"><rect x="20" y="67" width="194" height="97" rx="4" fill="#dbe9f0" stroke="#37677e" stroke-width="2"/><g fill="#f0f5fa" stroke="#37677e" stroke-width="2"><circle cx="117" cy="115.5" r="24.25"/><circle cx="49" cy="91.25" r="12"/><circle cx="185" cy="91.25" r="12"/><circle cx="49" cy="139.75" r="12"/><circle cx="185" cy="139.75" r="12"/></g><g stroke="#728ba5" stroke-width="1" fill="none"><path d="M20 59V42M214 59V42M20 46H214M24 42l-4 4 4 4m186-8 4 4-4 4M16 67H2M16 164H2M6 67V164" stroke-linecap="round"/></g><text x="117" y="39" font-size="12" text-anchor="middle" fill="#4d6580">4</text><text x="14" y="120" font-size="12" fill="#4d6580">2</text><text x="117" y="191" text-anchor="middle" font-size="12" fill="#4d6580" font-weight="500">Top view</text></g><g transform="translate(251 48)"><path d="m0 65 96-36 93 47-95 37z" fill="url(#metal)" stroke="#37677e" stroke-width="1.6"/><path d="m0 65v19l94 48v-19z" fill="#608aa1" stroke="#37677e" stroke-width="1.6"/><path d="m94 113v19l95-37V76z" fill="#47758c" stroke="#37677e" stroke-width="1.6"/><g fill="#25475c" stroke="#c2dbe9" stroke-width="1.1"><ellipse cx="94" cy="71" rx="22" ry="10"/><ellipse cx="37" cy="64" rx="11" ry="5"/><ellipse cx="97" cy="43" rx="11" ry="5"/><ellipse cx="92" cy="96" rx="11" ry="5"/><ellipse cx="152" cy="76" rx="11" ry="5"/></g><text x="94" y="148" text-anchor="middle" fill="#4d6580" font-size="12" font-weight="500">Isometric view</text></g><g fill="#527189" font-size="11"><text x="22" y="238">Named model: flange</text><text x="438" y="238" text-anchor="end">5 cylindrical cuts</text></g></svg><figcaption>Original explanatory SVG, not a measured rendering. <a href="https://github.com/wrong-nebula/sculta/blob/main/assets/readme_quad_views.png">View actual Sculta example renders</a>.</figcaption></figure></div>
+<div class="kpis" aria-label="Selected project-reported benchmark results"><div class="kpi"><b>~530×</b><span>Smaller installation</span><small>953 MB vs ~1.7–1.8 MB</small></div><div class="kpi"><b>~85×</b><span>Faster cold evaluation</span><small>1,306.8 vs 15.3 ms</small></div><div class="kpi"><b>3.49×</b><span>Lower token count</span><small>294,661 vs 84,551</small></div><div class="kpi"><b>+16.4 pp</b><span>Success within 3 attempts</span><small>79.1% vs 95.5%</small></div></div>
+<div class="panel grid2"><div><h3>Why it matters for agents</h3><p>Small binaries reduce sandbox overhead. A compact modelling vocabulary reduces context and generation costs. Fast inspection and rendering make repeated attempts cheaper. The three benefits reinforce each other.</p><p>Sculta also exposes named geometry queries, strict validation, snapshots and rollbacks. An agent can evaluate a proposal, inspect its result and correct it without relying solely on its own interpretation of an image.</p><p class="source"><a href="https://github.com/wrong-nebula/sculta#benchmarks">Benchmark methodology and results</a> · <a href="https://github.com/wrong-nebula/sculta/blob/main/docs/explanation/architecture.md">Architecture</a></p></div><figure style="margin:0"><div class="figurehead"><h3>Relative cost of selected operations</h3></div><div class="barrows" role="group" aria-label="Comparison of Blender and Sculta benchmark values, normalised per metric to Blender equals 100 percent"><div><div class="barhead">Installation size</div><div class="barrow"><span>Blender</span><div class="track" aria-hidden="true"><i style="width:100%"></i></div><output>953 MB</output></div><div class="barrow"><span>Sculta</span><div class="track" aria-hidden="true"><i class="sculta" style="width:.18%;min-width:2px"></i></div><output>1.7 MB</output></div></div><div><div class="barhead">Cold evaluation + GLB export</div><div class="barrow"><span>Blender</span><div class="track" aria-hidden="true"><i style="width:100%"></i></div><output>1,306.8 ms</output></div><div class="barrow"><span>Sculta</span><div class="track" aria-hidden="true"><i class="sculta" style="width:1.17%;min-width:2px"></i></div><output>15.3 ms</output></div></div><div><div class="barhead">Completion tokens, paired trials</div><div class="barrow"><span>Blender</span><div class="track" aria-hidden="true"><i style="width:100%"></i></div><output>294,661</output></div><div class="barrow"><span>Sculta</span><div class="track" aria-hidden="true"><i class="sculta" style="width:28.69%"></i></div><output>84,551</output></div></div></div><figcaption>Each row is normalised independently to Blender = 100%. Very small bars have a 2 px visibility floor. Reported values are shown directly.</figcaption></figure></div>
+<p class="metricnote">Source: Sculta repository documentation, accessed 13 December 2026. Project-run tests compare selected operations with headless Blender 5.3 using <code>bpy</code>. The success-rate comparison aggregates 67 paired trials, with up to three attempts; completion-token totals use that aggregate. The benchmarks are not independent, and they do not establish feature parity or end-to-end production superiority.</p>
+<div class="accent"><strong>Scope matters.</strong> Sculta is a polyhedral modelling and preview engine, not a replacement for every part of Blender. It supports a defined subset of modelling, inspection and export operations. Rigging, animation and advanced rendering have separate companion engines.</div></section>
+<section class="section" id="shift" aria-labelledby="shift-heading"><div class="section-head"><div><p class="eyebrow">02 / The fundamental change</p><h2 id="shift-heading">The application becomes a domain engine</h2></div><p>Headless software is not new. The change is that an agent is now a practical primary operator, not merely a script written and maintained by a human.</p></div>
+<div class="comparison" role="group" aria-label="Three architectural patterns"><div class="era"><div class="num">Pattern 01</div><h3>Human-first</h3><div class="stack"><div>Human</div><div class="arrow" aria-hidden="true">↓</div><div>Desktop UI</div><div class="arrow" aria-hidden="true">↓</div><div>Application logic</div></div><p>Menus, forms, toolbars and interactive workflows organise the software. Automation can exist, but is not the primary design contract.</p></div><div class="era"><div class="num">Pattern 02</div><h3>Agent-enabled</h3><div class="stack"><div>Agent / human</div><div class="arrow" aria-hidden="true">↓</div><div>Adapter, API or UI bridge</div><div class="arrow" aria-hidden="true">↓</div><div>Existing application</div></div><p>An agent operates an existing system through its APIs, accessibility layer or MCP wrapper. Its original domain and interaction models remain.</p></div><div class="era native"><div class="num">Pattern 03</div><h3>Agent-native</h3><div class="stack"><div>Agent / human</div><div class="arrow" aria-hidden="true">↓</div><div>Semantic contract</div><div class="arrow" aria-hidden="true">↓</div><div>Independent domain engine</div><div class="optional">Optional human editor / viewer</div></div><p>Machine-readable state, semantic operations and verification are primary. A graphical interface can use the same domain contract.</p></div></div>
+<div class="prose"><p>For decades, software such as FFmpeg, Graphviz, ImageMagick, OpenSCAD and Pandoc has provided powerful operations without a desktop interface. These tools already embody much of the engine-first idea. The new development is that general-purpose AI can translate a user's intent into the right combination of commands, inspect the output and revise it.</p><p>This changes what it is worth building. Instead of recreating thousands of menus and interaction paths, developers can invest in a smaller set of reliable domain operations, structured state and precise feedback. The engine is not necessarily less sophisticated. It is designed around a different consumer.</p></div>
+<figure class="panel figure"><div class="figurehead"><h3>One domain model, two ways to work</h3><span class="tag teal">Shared state</span></div><svg viewBox="0 0 860 348" role="img" aria-labelledby="model-t model-d" xmlns="http://www.w3.org/2000/svg"><title id="model-t">Human and agent working on the same domain engine</title><desc id="model-d">The human uses an optional graphical editor; the AI uses a semantic interface via CLI, MCP, SDK or DSL. Both call the same domain engine. A versioned domain model stores state. Validation and rendering return machine-readable results and visual previews. Native artifact formats are exported and can be reopened.</desc><defs><marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse"><path d="M0 0L7 3.5L0 7z" fill="#8194ae"/></marker></defs><g stroke="#8194ae" stroke-width="2" fill="none" marker-end="url(#arr)"><path d="M155 66V92"/><path d="M705 66V92"/><path d="M155 148v24h275v20"/><path d="M705 148v24H430v20"/><path d="M430 245v30"/><path d="M292 219H225"/><path d="M568 219H637"/></g><g font-size="15" text-anchor="middle"><rect x="55" y="12" width="200" height="54" rx="13" fill="#e7efff" stroke="#bacff6"/><text x="155" y="35" fill="#245bce" font-weight="700">Human</text><text x="155" y="52" font-size="11" fill="#52647a">Intent and judgment</text><rect x="605" y="12" width="200" height="54" rx="13" fill="#e7efff" stroke="#bacff6"/><text x="705" y="35" fill="#245bce" font-weight="700">AI agent</text><text x="705" y="52" font-size="11" fill="#52647a">Planning and reasoning</text><rect x="35" y="92" width="240" height="56" rx="13" fill="#fff" stroke="#bac8db" stroke-dasharray="5 4"/><text x="155" y="115" font-weight="700" fill="#17243a">Editor / viewer</text><text x="155" y="133" font-size="11" fill="#52647a">Optional visual interaction</text><rect x="585" y="92" width="240" height="56" rx="13" fill="#e6f6f1" stroke="#a9dcd0"/><text x="705" y="115" font-weight="700" fill="#007e70">Semantic interface</text><text x="705" y="133" font-size="11" fill="#52647a">CLI · MCP · DSL · SDK</text><rect x="292" y="192" width="276" height="53" rx="13" fill="#007e70"/><text x="430" y="214" font-size="17" font-weight="700" fill="white">Domain engine</text><text x="430" y="233" font-size="11" fill="#e1fff6">Deterministic operations</text><rect x="22" y="192" width="203" height="53" rx="13" fill="#fff0d9" stroke="#f1d29e"/><text x="123.5" y="214" font-weight="700" fill="#a65108">Validation</text><text x="123.5" y="232" font-size="11" fill="#52647a">Rules · errors · receipts</text><rect x="637" y="192" width="201" height="53" rx="13" fill="#f0e9ff" stroke="#d7c5f8"/><text x="737.5" y="214" font-weight="700" fill="#7350b9">Rendering</text><text x="737.5" y="232" font-size="11" fill="#52647a">Preview · visual diagnostics</text><rect x="292" y="275" width="276" height="57" rx="13" fill="#e7efff" stroke="#bacff6"/><text x="430" y="299" font-weight="700" fill="#245bce">Versioned domain model</text><text x="430" y="317" font-size="11" fill="#52647a">State · revisions · native artifacts</text></g></svg><figcaption>Reference architecture, not a claim that every project implements all components. Both operator types work through controlled domain operations; state, feedback and artifacts remain independent of the interface.</figcaption></figure>
+<h3>What makes a domain engine suitable for agents?</h3><div class="grid3" style="margin:16px 0 24px">
+<div class="principle"><div class="icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-2-15-4 18"/></svg></div><h4>Semantic operations</h4><p>Address objects by meaning and stable identity, not screen coordinates or fragile positions.</p></div>
+<div class="principle"><div class="icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h16M4 10h11M4 15h7M4 20h4"/></svg></div><h4>Compact contracts</h4><p>Small schemas, concise commands, capability discovery and focused responses save tokens.</p></div>
+<div class="principle"><div class="icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="2.5"/></svg></div><h4>Inspectable state</h4><p>Query the actual artifact, its structure and relevant properties rather than guessing.</p></div>
+<div class="principle"><div class="icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9h12a6 6 0 0 1 0 12M3 9l5-5M3 9l5 5"/></svg></div><h4>Safe mutation</h4><p>Dry runs, transactions, revisions, undo and stable identifiers constrain unintended changes.</p></div>
+<div class="principle"><div class="icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-4 9-8 11-4-2-8-6-8-11V5z"/><path d="m8 12 3 3 5-6"/></svg></div><h4>Independent verification</h4><p>Geometry, calculations, constraints and policy checks execute in conventional software.</p></div>
+<div class="principle"><div class="icon"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="15" rx="2"/><path d="m5 15 5-5 4 4 2-2 3 3M8 22h8"/><circle cx="16" cy="7" r="1"/></svg></div><h4>Visual and structured feedback</h4><p>Render previews for humans and models; return diagnostics that can also be parsed.</p></div>
+<div class="principle"><div class="icon"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><path d="M10 6h5a3 3 0 0 1 3 3v5M6 10v5a3 3 0 0 0 3 3h5"/></svg></div><h4>Composable capabilities</h4><p>Pass outputs between engines using well-defined formats, units and conventions.</p></div>
+<div class="principle"><div class="icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 2h8l5 5v15H6zM14 2v6h5M9 12h7m-7 4h7"/></svg></div><h4>Durable artifacts</h4><p>Produce editable, versionable results that remain useful without the original AI or vendor.</p></div>
+<div class="principle"><div class="icon"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 9l3 3-3 3m6 0h4"/></svg></div><h4>Deployment independence</h4><p>Run locally, in a sandbox or on a server. Avoid bundling an LLM or an entire desktop runtime unnecessarily.</p></div></div>
+<div class="callout"><h3>It is not the absence of a graphical interface that defines agent-native software.</h3><p>It is the absence of a <em>dependency</em> on that interface. A diagram editor, timeline or spreadsheet can be valuable to a human while the underlying engine remains fully operable by an agent. The same state and domain rules should govern both.</p></div>
+<h3>From AI-generated output to an engineering loop</h3><div class="workflow" aria-label="Five-stage engineering loop: think, specify, generate, validate and iterate"><div class="step"><span class="digit">01</span><h4>Think</h4><p>Establish intent, context and objectives.</p></div><div class="step"><span class="digit">02</span><h4>Specify</h4><p>Define constraints, inputs and success criteria.</p></div><div class="step"><span class="digit">03</span><h4>Generate</h4><p>Call the engine with structured operations.</p></div><div class="step"><span class="digit">04</span><h4>Validate</h4><p>Inspect, render and test the actual result.</p></div><div class="step"><span class="digit">05</span><h4>Iterate</h4><p>Revise or roll back until acceptance.</p></div></div><p class="small">The loop is iterative: unsuccessful validation returns to specification or generation. Acceptance requires domain-specific checks and human review where appropriate. A passing schema is not proof of quality or correctness.</p>
+<div class="grid2"><div class="panel"><h3>PowerPoint is an instructive example</h3><p>Projects such as <a href="#pptx-nova">pptx-nova</a> and <a href="#officecli">OfficeCLI</a> can produce or edit real presentation objects without opening PowerPoint. The agent reasons about content and design, while the engine handles native file structure, layout and rendering.</p><p>An agent-first contract can ask for a targeted change to a specific slide and validate the resulting artifact rather than regenerating the entire deck as an image.</p></div><div class="panel"><h3>Spreadsheets show the deeper opportunity</h3><p><a href="#logisheets">LogiSheets</a> lets an agent address fields and records through semantic blocks instead of tracking a cell like <code>C7</code>. The engine is responsible for arithmetic, rule enforcement and dependent recalculation.</p><p>That is not just a lighter version of Excel. It is a different machine-readable model of a spreadsheet.</p></div></div>
+</section>
+<section class="section" id="orchestration" aria-labelledby="orchestration-heading"><div class="section-head"><div><p class="eyebrow">03 / Beyond the individual application</p><h2 id="orchestration-heading">A composable application ecosystem</h2></div><p>A general-purpose agent can assemble a workflow across independent engines. Intelligence and execution become separate architectural responsibilities.</p></div>
+<figure class="panel figure"><div class="figurehead"><h3>Example: from product concept to technical presentation</h3><span class="tag purple">Illustrative workflow</span></div><svg viewBox="0 0 860 405" role="img" aria-labelledby="flow-t flow-d" xmlns="http://www.w3.org/2000/svg"><title id="flow-t">Product concept workflow across specialist engines</title><desc id="flow-d">A user brief goes to an agent planner. Sculta generates 3D geometry, Jolteon renders it, Clipen creates vector graphics, and LogiSheets calculates costs. The agent provides the results to pptx-nova, which creates an editable presentation. The agent reviews artifacts and validation feedback before release. This is a conceptual workflow, not an already integrated product.</desc><defs><marker id="farr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7z" fill="#8194ae"/></marker></defs><g stroke="#8194ae" stroke-width="1.8" fill="none" marker-end="url(#farr)"><path d="M430 53v25"/><path d="M430 132v20H116v21"/><path d="M430 152v21"/><path d="M430 152H744v21"/><path d="M116 230v24"/><path d="M116 307v13h314v16"/><path d="M430 230v106"/><path d="M744 230v90H430v16"/></g><g text-anchor="middle"><rect x="310" y="8" width="240" height="45" rx="12" fill="#e7efff" stroke="#b6cafa"/><text x="430" y="36" font-size="15" font-weight="700" fill="#245bce">Product concept and brief</text><rect x="265" y="78" width="330" height="54" rx="13" fill="#245bce"/><text x="430" y="100" font-size="16" font-weight="700" fill="white">General-purpose AI agent</text><text x="430" y="118" font-size="11" fill="#e3ecff">Plans · coordinates · validates</text><rect x="19" y="173" width="194" height="57" rx="12" fill="#ddf6f0" stroke="#a6dcd0"/><text x="116" y="195" font-size="16" font-weight="700" fill="#007e70">Sculta</text><text x="116" y="214" font-size="12" fill="#52647a">3D model / GLB</text><rect x="333" y="173" width="194" height="57" rx="12" fill="#f0e9ff" stroke="#d9c8f5"/><text x="430" y="195" font-size="16" font-weight="700" fill="#7350b9">Clipen</text><text x="430" y="214" font-size="12" fill="#52647a">Vector illustration / SVG</text><rect x="647" y="173" width="194" height="57" rx="12" fill="#fff0d9" stroke="#f3d9ac"/><text x="744" y="195" font-size="16" font-weight="700" fill="#a65108">LogiSheets</text><text x="744" y="214" font-size="12" fill="#52647a">Cost model / XLSX</text><rect x="19" y="254" width="194" height="53" rx="12" fill="#ddf6f0" stroke="#a6dcd0"/><text x="116" y="276" font-size="16" font-weight="700" fill="#007e70">Jolteon</text><text x="116" y="294" font-size="12" fill="#52647a">Rendered product / PNG</text><rect x="279" y="336" width="302" height="61" rx="14" fill="#e7efff" stroke="#b6cafa"/><text x="430" y="358" font-size="16" font-weight="700" fill="#245bce">pptx-nova / xdoc</text><text x="430" y="376" font-size="12" fill="#52647a">Editable PPTX, previews and checks</text></g></svg><figcaption>Illustrative orchestration using documented capabilities. The individual tools exist; the complete workflow has not been integrated or tested for this article. File formats, coordinate systems, assets and rendering compatibility would need verification.</figcaption></figure>
+<div class="grid2"><div class="panel"><h3>Less duplication of intelligence</h3><p>There is no inherent need for a separate chatbot, LLM subscription or orchestration framework in every application. A shared agent can coordinate multiple tools. Their owners can concentrate on domain-specific functionality, while an organisation selects and governs the model and execution environment.</p></div><div class="panel"><h3>More responsibility for the runtime</h3><p>Composition introduces new failure modes: incompatible formats, lost semantics, conflicting edits, excess cost, unsafe file access and untrusted input. Permissions, execution budgets, audit records, version pinning and approval gates are necessary parts of a reliable agent runtime.</p></div></div>
+<div class="prose"><p>These engines should not be confused with autonomous agents. A geometry engine does not have to decide what to design. A spreadsheet engine does not have to decide which financial assumptions are credible. It has to compute reliably, expose its state and provide evidence about the result. Deterministic execution does not guarantee that the agent's chosen design is correct.</p><p>The economic consequences could be substantial for some categories of software. Smaller specialist engines can be combined in new ways and distributed without an entire desktop suite. But interoperability, professional feature coverage, file fidelity, maintainability and user trust remain costly engineering problems. A smaller binary alone does not establish a better product.</p></div></section>
+<section class="section" id="opportunities" aria-labelledby="opp-heading"><div class="section-head"><div><p class="eyebrow">04 / Product opportunities</p><h2 id="opp-heading">Where the architecture could go next</h2></div><p>The greatest opportunities may be where applications contain rich domain logic but still expose most of it through a human-centred interface.</p></div>
+<div class="opp"><div class="oppitem"><span class="symbol" aria-hidden="true">01</span><div><h3>Enterprise architecture</h3><p>Alternative to selected Sparx Enterprise Architect and modelling workflows. A semantic graph of systems, interfaces, dependencies and capabilities, rather than a collection of manually drawn boxes.</p><div class="proof"><strong>Verification:</strong> model consistency, traceability, permitted dependency rules.</div></div></div><div class="oppitem"><span class="symbol" aria-hidden="true">02</span><div><h3>Business process engineering</h3><p>BPMN and decision models as executable domain objects. Agents can generate, transform, analyse and simulate workflows independently of a drawing tool.</p><div class="proof"><strong>Verification:</strong> reachable states, mandatory approvals, deadlocks and policy rules.</div></div></div><div class="oppitem"><span class="symbol" aria-hidden="true">03</span><div><h3>Knowledge graphs and ontologies</h3><p>A graph and ontology workbench with machine-readable schemas, query engines, incremental imports and optional visual navigation.</p><div class="proof"><strong>Verification:</strong> schema conformance, SHACL constraints, provenance and consistency.</div></div></div><div class="oppitem"><span class="symbol" aria-hidden="true">04</span><div><h3>Analytics and reporting</h3><p>Semantic metrics, governed queries and chart specifications replace repeated manipulation of dashboard widgets. Agents can explain and rebuild the same report.</p><div class="proof"><strong>Verification:</strong> reproducible queries, reconciled totals, access policies and lineage.</div></div></div><div class="oppitem"><span class="symbol" aria-hidden="true">05</span><div><h3>Project planning</h3><p>Scheduling, capacity allocation and resource constraints as a solver-backed engine. Gantt charts become views of a plan rather than the primary state.</p><div class="proof"><strong>Verification:</strong> dependency cycles, capacity limits, critical path and scenario comparison.</div></div></div><div class="oppitem"><span class="symbol" aria-hidden="true">06</span><div><h3>Publication and page layout</h3><p>An InDesign-like engine for reusable layouts, typography, structured content and controlled PDF or editable publication exports.</p><div class="proof"><strong>Verification:</strong> text overflow, typography, pagination, missing assets and accessibility.</div></div></div><div class="oppitem"><span class="symbol" aria-hidden="true">07</span><div><h3>Spatial and geographic systems</h3><p>Combine geographic data, coordinate transformations, analysis and cartographic rendering without needing to operate a desktop GIS application.</p><div class="proof"><strong>Verification:</strong> coordinate reference systems, topology, units and data provenance.</div></div></div><div class="oppitem"><span class="symbol" aria-hidden="true">08</span><div><h3>Electronics and physical design</h3><p>Compose circuits, route boards and perform design checks through machine-readable netlists, footprints and constraints. The visual editor remains useful for inspection.</p><div class="proof"><strong>Verification:</strong> electrical and design rules, connectivity and simulation.</div></div></div><div class="oppitem"><span class="symbol" aria-hidden="true">09</span><div><h3>Business application construction</h3><p>Define data models, forms, roles and business rules as semantic artifacts. An engine creates and runs the application instead of generating arbitrary code for every change.</p><div class="proof"><strong>Verification:</strong> permissions, schema migrations, invariants and integration tests.</div></div></div><div class="oppitem"><span class="symbol" aria-hidden="true">10</span><div><h3>Simulation and digital twins</h3><p>Compose physical, operational or economic models using independent solvers and interoperable state, with dashboards as optional projections.</p><div class="proof"><strong>Verification:</strong> conservation laws, solver tolerances, calibration and sensitivity analysis.</div></div></div></div>
+<p class="small" style="margin-top:14px">These are product directions, not claims of untapped markets. Many already have established APIs, domain languages, solvers and headless toolchains. The opportunity is to redesign their contracts, feedback and state management for agent-led operation.</p>
+<div class="bottom-thesis"><p class="eyebrow" style="color:#a6dcd0;margin:0 0 12px">The central proposition</p><h2>The application becomes an executable model of a domain.</h2><p>Its interface becomes interchangeable. A person can work visually; an agent can work semantically. Both depend on the same domain engine, and both can benefit from its constraints, evidence and durable artifacts.</p></div></section>
+<section class="section" id="appendix" aria-labelledby="appendix-heading"><div class="section-head"><div><p class="eyebrow">Appendix / Technical catalogue</p><h2 id="appendix-heading">Applications already exploring this model</h2></div><p>Selected publicly documented projects, grouped by domain. The classification describes the architectural fit, not the quality or maturity of the product.</p></div><div class="appendix-intro"><h3>How to read the catalogue</h3><div class="legend"><span class="tag teal">Engine-first</span><span class="tag purple">Hybrid editor</span><span class="tag orange">Agent skill + engine</span></div><p style="margin:0;font-size:.93rem">Engine-first projects make an independent execution engine central. Hybrid projects share state between human-facing editors and agent interfaces. A skill-plus-engine project is a packaged workflow for agents built on a separate runtime. All entries use public project documentation; none was independently installed or benchmarked for this article. Outputs and limitations are based on documented capabilities, not a certification of format compatibility.</p></div>
+<div class="category"><span>Appendix 01</span><h3>Office and document engineering</h3></div><div class="catalogue">
+<article class="project" id="officecli" aria-labelledby="officecli-title"><div class="project-top"><h3 id="officecli-title"><a href="https://github.com/iOfficeAI/OfficeCLI">OfficeCLI</a></h3><span class="tag teal">Engine-first</span></div><p class="subtitle">Word, Excel and PowerPoint</p><p>A unified CLI for inspecting, creating and editing native Office files. Its path-based object operations, atomic batches, replayable JSON and issue detection are particularly useful in agent workflows. A built-in HTML renderer provides visual review without launching Office.</p><dl><dt>Interface</dt><dd>CLI, MCP, agent skill; path-based objects and JSON batches</dd><dt>Runtime</dt><dd>Self-contained .NET executable; built-in renderer</dd><dt>Artifacts</dt><dd>DOCX, XLSX, PPTX; HTML / PNG previews</dd></dl><div class="limit"><strong>Boundary:</strong> A broad format surface is not the same as complete Office feature coverage. Check fidelity for advanced objects, layout and round trips.</div><div class="project-links"><a href="https://github.com/iOfficeAI/OfficeCLI">Repository / documentation ↗</a><a href="https://officecli.ai/">Website ↗</a></div></article>
+<article class="project" id="pptx-nova" aria-labelledby="pptx-nova-title"><div class="project-top"><h3 id="pptx-nova-title"><a href="https://github.com/hustcer/pptx-nova">pptx-nova / xdoc</a></h3><span class="tag orange">Agent skill + engine</span></div><p class="subtitle">Editable presentation engineering</p><p>A skill packages presentation workflows around xdoc, a headless PPTX runtime. Reusable design kits, object-level patches, dry runs, rendering, preservation diagnostics and review evidence support iterative editing instead of replacing slides with screenshots.</p><dl><dt>Interface</dt><dd>Agent skill; xdoc CLI and declarative JSON patches</dd><dt>Runtime</dt><dd>Separate native xdoc runtime; integrated preview and PDF output</dd><dt>Artifacts</dt><dd>Editable PPTX, previews, PDF, diagnostic sidecars</dd></dl><div class="limit"><strong>Boundary:</strong> The skill and runtime are separate installations. Existing deck fidelity depends on supported features and fonts; verify runtime licensing separately.</div><div class="project-links"><a href="https://github.com/hustcer/pptx-nova">Repository / documentation ↗</a><a href="https://structurify.io/en/showcases/copper-motion/">Showcase ↗</a></div></article>
+<article class="project" id="logisheets" aria-labelledby="logisheets-title"><div class="project-top"><h3 id="logisheets-title"><a href="https://github.com/logisky/LogiSheets">LogiSheets</a></h3><span class="tag purple">Hybrid editor</span></div><p class="subtitle">Semantic spreadsheets</p><p>A Rust-based spreadsheet engine with a human-facing editor and an agent toolkit. Named blocks, records and fields let an agent address business data independently of cell positions. Calculation, recalculation, validation rules and change policies belong to the workbook engine.</p><dl><dt>Interface</dt><dd>MCP, SDK / toolkit, editor; semantic blocks and typed fields</dd><dt>Runtime</dt><dd>Rust core with web-facing components; dependency-tracked calculation</dd><dt>Artifacts</dt><dd>Native XLSX, structured block data</dd></dl><div class="limit"><strong>Boundary:</strong> Advanced Excel behaviour and export fidelity must be tested. Semantic addressing depends on defining meaningful blocks and schemas.</div><div class="project-links"><a href="https://github.com/logisky/LogiSheets">Repository / documentation ↗</a><a href="https://www.logisheets.com/">Website ↗</a></div></article>
+<article class="project" id="superdoc" aria-labelledby="superdoc-title"><div class="project-top"><h3 id="superdoc-title"><a href="https://github.com/superdoc/docx-editor">SuperDoc</a></h3><span class="tag purple">Hybrid editor</span></div><p class="subtitle">Word document editing and review</p><p>A document engine shares its underlying state across browser editing and headless tools. Structured queries and targeted changes make it suitable for document review, tracked changes and contract workflows where an agent must preserve surrounding content.</p><dl><dt>Interface</dt><dd>SDK, CLI, MCP and embeddable browser editor</dd><dt>Runtime</dt><dd>OOXML document model and layout engine; browser-free headless execution</dd><dt>Artifacts</dt><dd>Editable DOCX, tracked changes and operation receipts</dd></dl><div class="limit"><strong>Boundary:</strong> AGPLv3 or commercial licensing; exact rendering and preservation depend on the document and supported features. Review mutation receipts.</div><div class="project-links"><a href="https://github.com/superdoc/docx-editor">Repository / documentation ↗</a><a href="https://docs.superdoc.dev/">Documentation ↗</a></div></article>
+<article class="project" id="foldly" aria-labelledby="foldly-title"><div class="project-top"><h3 id="foldly-title"><a href="https://github.com/RainLib/Foldly">Foldly</a></h3><span class="tag purple">Hybrid editor</span></div><p class="subtitle">Rust document engine and workspace</p><p>Previously known as OfficeCli-rust. It combines Rust file handlers with a chunked, versioned document representation and a collaborative web workspace. Native editing and reviewed cross-file tasks share a controlled document API.</p><dl><dt>Interface</dt><dd>CLI, document API, MCP, embeddable editors</dd><dt>Runtime</dt><dd>Rust format handlers; separate Node-based collaboration and web services</dd><dt>Artifacts</dt><dd>Office documents, PDF, Markdown; workspace whiteboards</dd></dl><div class="limit"><strong>Boundary:</strong> The CLI is native, but the complete workspace is not a single dependency-free executable. Some exports require fonts or browser layout. Native-format coverage is partial.</div><div class="project-links"><a href="https://github.com/RainLib/Foldly">Repository / documentation ↗</a></div></article>
+</div>
+<div class="category"><span>Appendix 02</span><h3>Drawing, illustration and design</h3></div><div class="catalogue">
+<article class="project" id="clipen" aria-labelledby="clipen-title"><div class="project-top"><h3 id="clipen-title"><a href="https://github.com/wrong-nebula/clipen">Clipen</a></h3><span class="tag teal">Engine-first</span></div><p class="subtitle">Vector illustration and 2D CAD</p><p>A companion to Sculta, combining geometric curve operations with illustration features. Its declarative pipe language supports curves, paths, Boolean operations, typography and vector tracing. A built-in renderer and transactional state provide an agent-friendly editing loop.</p><dl><dt>Interface</dt><dd>CLI, MCP, WASM, Clipen-Pipe; optional browser studio</dd><dt>Runtime</dt><dd>Pure Rust; zero external crates according to the project</dd><dt>Artifacts</dt><dd>SVG, Illustrator .ai, PNG and other documented vector / raster formats</dd></dl><div class="limit"><strong>Boundary:</strong> Not a complete Illustrator or engineering CAD replacement. Test exact curve geometry and supported .ai round trips.</div><div class="project-links"><a href="https://github.com/wrong-nebula/clipen">Repository / documentation ↗</a><a href="https://wrong-nebula.github.io/clipen/">Browser demo ↗</a></div></article>
+<article class="project" id="gimpish" aria-labelledby="gimpish-title"><div class="project-top"><h3 id="gimpish-title"><a href="https://github.com/jvanderberg/gimpish">Gimpish</a></h3><span class="tag purple">Hybrid editor</span></div><p class="subtitle">Layered image composition</p><p>A local-first image editor uses a versioned scene.json file as the shared contract. Agents manipulate layers, text, gradients and masks through named operations; humans can make direct changes in a live browser editor. Both use a common rendering pipeline.</p><dl><dt>Interface</dt><dd>CLI, scene.json, local web editor and render endpoints</dd><dt>Runtime</dt><dd>Canvas / SVG rendering; Node and Electron runtime</dd><dt>Artifacts</dt><dd>PNG, JPEG, WebP; editable .gimpish bundle</dd></dl><div class="limit"><strong>Boundary:</strong> Focuses on composition rather than the full Photoshop or GIMP editing surface. Local background removal downloads a model; headless rendering uses Electron.</div><div class="project-links"><a href="https://github.com/jvanderberg/gimpish">Repository / documentation ↗</a></div></article>
+<article class="project" id="openpencil" aria-labelledby="openpencil-title"><div class="project-top"><h3 id="openpencil-title"><a href="https://github.com/open-pencil/open-pencil">OpenPencil</a></h3><span class="tag purple">Hybrid editor</span></div><p class="subtitle">UI and product design</p><p>An open-source design editor with a programmatic design tree. Agents can inspect and modify design documents, work with design tokens and export assets without having to reproduce the human interaction sequence.</p><dl><dt>Interface</dt><dd>CLI, MCP, agent skill, graphical editor</dd><dt>Runtime</dt><dd>Shared design document and layout engine</dd><dt>Artifacts</dt><dd>Design documents, .fig operations and exported assets</dd></dl><div class="limit"><strong>Boundary:</strong> It retains a substantial graphical editor. Figma interoperability and layout fidelity must be checked for the specific document and feature.</div><div class="project-links"><a href="https://github.com/open-pencil/open-pencil">Repository / documentation ↗</a></div></article>
+<article class="project" id="glyphic" aria-labelledby="glyphic-title"><div class="project-top"><h3 id="glyphic-title"><a href="https://github.com/MS-Teja/Glyphic">Glyphic</a></h3><span class="tag teal">Engine-first</span></div><p class="subtitle">Technical and business diagrams</p><p>The agent describes a diagram in typed JSON, not SVG paths. A schema layer validates the description and a deterministic renderer handles layout and export across 18 documented diagram types, including architecture, sequence, C4 and ER diagrams.</p><dl><dt>Interface</dt><dd>Typed JSON, core API, MCP</dd><dt>Runtime</dt><dd>Schema validation, layout adapters and SVG rendering</dd><dt>Artifacts</dt><dd>SVG and PNG; reusable source JSON</dd></dl><div class="limit"><strong>Boundary:</strong> Schema validity does not prove that the architecture or business logic represented is correct. Custom visual requirements may exceed supported diagram types.</div><div class="project-links"><a href="https://github.com/MS-Teja/Glyphic">Repository / documentation ↗</a></div></article>
+</div>
+<div class="category"><span>Appendix 03</span><h3>Audio, music and video</h3></div><div class="catalogue">
+<article class="project" id="makemyclip" aria-labelledby="makemyclip-title"><div class="project-top"><h3 id="makemyclip-title"><a href="https://github.com/MakeMyClip/editor">MakeMyClip Editor</a></h3><span class="tag purple">Hybrid editor</span></div><p class="subtitle">Video editing and post-production</p><p>An FFmpeg-based editing engine with shared timeline state. It supports cuts, transcript-driven edits, captions, transitions, preview frames and undoable changes. A browser timeline and external agents work on the same document.</p><dl><dt>Interface</dt><dd>CLI, MCP, browser timeline, agent skill</dd><dt>Runtime</dt><dd>TypeScript / Node, FFmpeg; optional whisper.cpp transcription</dd><dt>Artifacts</dt><dd>Rendered video; timeline exports for Final Cut Pro, DaVinci Resolve and Premiere Pro</dd></dl><div class="limit"><strong>Boundary:</strong> It is not a complete professional NLE. The documented API is pre-1.0; verify project interchange, codecs and timing. Transcription requires a separate local component.</div><div class="project-links"><a href="https://github.com/MakeMyClip/editor">Repository / documentation ↗</a></div></article>
+<article class="project" id="muser" aria-labelledby="muser-title"><div class="project-top"><h3 id="muser-title"><a href="https://github.com/claw-works/muser">Muser</a></h3><span class="tag teal">Engine-first</span></div><p class="subtitle">Music arrangement and audio rendering</p><p>An agent edits a structured music project containing tracks, notes, instruments, clips, effects, automation and mix routing. A separate audio engine renders the arrangement. This permits iterative listening and changes without driving a conventional DAW.</p><dl><dt>Interface</dt><dd>Project JSON, CLI, MCP, optional viewer</dd><dt>Runtime</dt><dd>Rust audio engine using manguebyte; supports selected plugin formats</dd><dt>Artifacts</dt><dd>WAV, MIDI and other documented audio outputs; editable project JSON</dd></dl><div class="limit"><strong>Boundary:</strong> The engine performs audio processing, not musical judgment. Instruments, third-party plugins and production fidelity depend on the installed environment.</div><div class="project-links"><a href="https://github.com/claw-works/muser">Repository / documentation ↗</a></div></article>
+</div>
+<div class="category"><span>Appendix 04</span><h3>The companion engines around Sculta</h3></div><div class="catalogue">
+<article class="project" id="hullyeah" aria-labelledby="hullyeah-title"><div class="project-top"><h3 id="hullyeah-title"><a href="https://github.com/wrong-nebula/hullyeah">Hullyeah</a></h3><span class="tag teal">Engine-first</span></div><p class="subtitle">Mesh conditioning and physical geometry</p><p>Repairs, simplifies and prepares meshes for rendering, games, CAD and robotics. The engine includes mesh diagnostics, collision hulls, UV operations and baking capabilities. It can sit downstream of Sculta or process meshes from another source.</p><dl><dt>Interface</dt><dd>CLI, MCP, WASM</dd><dt>Runtime</dt><dd>Pure Rust; optional GPU baking</dd><dt>Artifacts</dt><dd>Conditioned GLB / mesh assets; physics and collision exports</dd></dl><div class="limit"><strong>Boundary:</strong> Mesh repair and simplification may change geometry; inspect the result against dimensional and topology requirements.</div><div class="project-links"><a href="https://github.com/wrong-nebula/hullyeah">Repository / documentation ↗</a></div></article>
+<article class="project" id="bonedry" aria-labelledby="bonedry-title"><div class="project-top"><h3 id="bonedry-title"><a href="https://github.com/wrong-nebula/bonedry">BoneDry</a></h3><span class="tag teal">Engine-first</span></div><p class="subtitle">Rigging, animation and kinematics</p><p>A dedicated rigging and animation engine for skeletons, constraints, skinning, procedural motion and some physical simulation. A structured pipe language and frame previews make the motion model available to an agent.</p><dl><dt>Interface</dt><dd>CLI, MCP, WASM; BoneDry-Pipe</dd><dt>Runtime</dt><dd>Pure-Rust headless engine with CPU previews</dd><dt>Artifacts</dt><dd>Rigs, animation clips, physics descriptions and rendered contact sheets</dd></dl><div class="limit"><strong>Boundary:</strong> Constraint and animation fidelity require validation. A motion engine is not a full Maya or Blender animation suite.</div><div class="project-links"><a href="https://github.com/wrong-nebula/bonedry">Repository / documentation ↗</a></div></article>
+<article class="project" id="jolteon" aria-labelledby="jolteon-title"><div class="project-top"><h3 id="jolteon-title"><a href="https://github.com/wrong-nebula/jolteon">Jolteon</a></h3><span class="tag teal">Engine-first</span></div><p class="subtitle">Lighting and physically based rendering</p><p>A specialist renderer offering a small declarative scene description, multiple rendering modes and mathematical rendering checks. Can consume geometry from other engines rather than coupling modelling with the rendering implementation.</p><dl><dt>Interface</dt><dd>CLI, MCP, WASM; Jolteon-Pipe</dd><dt>Runtime</dt><dd>Rust CPU renderer; optional Metal and Vulkan backends</dd><dt>Artifacts</dt><dd>Rendered images and diagnostic outputs</dd></dl><div class="limit"><strong>Boundary:</strong> CPU and GPU performance depends on scene complexity, materials and target hardware. It does not imply full render-engine compatibility.</div><div class="project-links"><a href="https://github.com/wrong-nebula/jolteon">Repository / documentation ↗</a></div></article>
+<article class="project" id="rootcause" aria-labelledby="rootcause-title"><div class="project-top"><h3 id="rootcause-title"><a href="https://github.com/wrong-nebula/rootcause">RootCause</a></h3><span class="tag teal">Engine-first</span></div><p class="subtitle">Procedural nature and environments</p><p>Generates vegetation, terrain, rivers, rock, atmosphere and biome scenes from compact descriptions and seeded procedures. It illustrates how a specialised generation engine can join a larger 3D production workflow.</p><dl><dt>Interface</dt><dd>CLI, MCP, WASM; RootCause-Pipe</dd><dt>Runtime</dt><dd>Pure-Rust procedural generation engine</dd><dt>Artifacts</dt><dd>GLB, heightfields, instances and other engine-ready assets</dd></dl><div class="limit"><strong>Boundary:</strong> Procedural plausibility and seed reproducibility are not guarantees of real-world geographic or botanical accuracy for every scene.</div><div class="project-links"><a href="https://github.com/wrong-nebula/rootcause">Repository / documentation ↗</a></div></article>
+</div>
+<div class="category"><span>Appendix 05</span><h3>Comparing the architectural patterns</h3></div><p class="small">The table describes selected features explicitly documented by the projects. It does not score quality, completeness or performance. “Not central” means a feature is not the focus of the product description, not necessarily absent.</p><div class="matrixwrap"><table class="matrix"><caption class="sr-only">Comparison of representative agent-native projects and the domain state agents operate on</caption><thead><tr><th scope="col">Project</th><th scope="col">Agent-facing state</th><th scope="col">Independent execution</th><th scope="col">Human interface</th><th scope="col">Review / inspection</th></tr></thead><tbody>
+<tr><td>Sculta</td><td>Named geometry and DSL</td><td class="yes">Native / WASM</td><td>Not central</td><td>Geometry diagnostics, renders, lint</td></tr>
+<tr><td>Clipen</td><td>Vector scene and DSL</td><td class="yes">Native / WASM</td><td>Browser studio</td><td>Geometry lint and rendering</td></tr>
+<tr><td>OfficeCLI</td><td>Native Office object paths</td><td class="yes">Standalone CLI</td><td>External UI available</td><td>Preview and issue queries</td></tr>
+<tr><td>pptx-nova</td><td>PPTX objects and JSON patches</td><td class="yes">xdoc runtime</td><td>External viewer / editor</td><td>Dry-run, render, preservation checks</td></tr>
+<tr><td>LogiSheets</td><td>Typed blocks, fields and formulas</td><td class="yes">Reusable calculation core</td><td>Spreadsheet editor</td><td>Rule violations and recalculation</td></tr>
+<tr><td>SuperDoc</td><td>Document state and query targets</td><td class="yes">Headless SDK</td><td>Document editor</td><td>Tracked changes, mutation receipts</td></tr>
+<tr><td>Gimpish</td><td>Versioned scene JSON</td><td class="mixed">Headless Electron renderer</td><td>Live composition editor</td><td>Scene status and visual preview</td></tr>
+<tr><td>Glyphic</td><td>Typed diagram JSON</td><td class="yes">Rendering library</td><td>Playground</td><td>Schema validation, SVG / PNG</td></tr>
+<tr><td>MakeMyClip</td><td>Shared timeline document</td><td class="yes">FFmpeg-based CLI</td><td>Browser timeline</td><td>Frames, timeline queries and undo</td></tr>
+<tr><td>Muser</td><td>Structured music project</td><td class="yes">Audio engine</td><td>Optional viewer</td><td>Audition and audio render</td></tr>
+</tbody></table></div>
+<div class="category"><span>Appendix 06</span><h3>Evaluation criteria for a real deployment</h3></div><div class="grid2"><div class="panel"><h4>Technical evaluation</h4><ul class="notes"><li>Use representative artifacts, including existing complex files.</li><li>Compare end-to-end task success and output fidelity against a conventional tool, not simply cold-start time.</li><li>Measure agent tokens, wall-clock time, memory, failure recovery and verification cost.</li><li>Test repeatability, concurrent edits, round trips and failure diagnostics.</li></ul></div><div class="panel"><h4>Operational evaluation</h4><ul class="notes"><li>Review licenses, dependencies, release stability and maintainership.</li><li>Apply least-privilege execution and sandbox untrusted input.</li><li>Pin versions and retain input, revisions, checks and output provenance.</li><li>Keep human review for consequential changes and unsupported operations.</li></ul></div></div></section>
+<section class="section" id="sources" aria-labelledby="sources-heading"><div class="section-head"><div><p class="eyebrow">Sources and methodology</p><h2 id="sources-heading">Evidence and boundaries</h2></div><p>Public repository documentation, reviewed 13 December 2026. Project claims are not treated as independently established benchmarks.</p></div><p>Sculta's README and its documented benchmark suite form the starting point. The catalogue uses the corresponding upstream project repositories and their linked documentation. Architecture diagrams, classifications, product opportunities and the example orchestration are original analysis; the latter is not presented as an existing integrated system.</p><p>Repository names and capabilities can change quickly. Exact artifact compatibility, licensing, speed, safety and deployment requirements should be checked against a pinned release before adoption.</p><ul class="refs">
+<li><a href="https://github.com/wrong-nebula/sculta">Sculta — repository and README ↗</a></li>
+<li><a href="https://github.com/wrong-nebula/sculta#benchmarks">Sculta — benchmarks ↗</a></li>
+<li><a href="https://github.com/wrong-nebula/sculta/blob/main/docs/explanation/architecture.md">Sculta — architecture ↗</a></li>
+<li><a href="https://github.com/wrong-nebula/sculta/blob/main/docs/reference/language-and-formats.md">Sculta — language and format reference ↗</a></li>
+<li><a href="https://github.com/iOfficeAI/OfficeCLI">OfficeCLI — repository ↗</a></li>
+<li><a href="https://github.com/hustcer/pptx-nova">pptx-nova / xdoc — repository ↗</a></li>
+<li><a href="https://github.com/logisky/LogiSheets">LogiSheets — repository ↗</a></li>
+<li><a href="https://github.com/superdoc/docx-editor">SuperDoc — repository ↗</a></li>
+<li><a href="https://github.com/RainLib/Foldly">Foldly — repository ↗</a></li>
+<li><a href="https://github.com/wrong-nebula/clipen">Clipen — repository ↗</a></li>
+<li><a href="https://github.com/jvanderberg/gimpish">Gimpish — repository ↗</a></li>
+<li><a href="https://github.com/open-pencil/open-pencil">OpenPencil — repository ↗</a></li>
+<li><a href="https://github.com/MS-Teja/Glyphic">Glyphic — repository ↗</a></li>
+<li><a href="https://github.com/MakeMyClip/editor">MakeMyClip Editor — repository ↗</a></li>
+<li><a href="https://github.com/claw-works/muser">Muser — repository ↗</a></li>
+<li><a href="https://github.com/wrong-nebula/hullyeah">Hullyeah — repository ↗</a></li>
+<li><a href="https://github.com/wrong-nebula/bonedry">BoneDry — repository ↗</a></li>
+<li><a href="https://github.com/wrong-nebula/jolteon">Jolteon — repository ↗</a></li>
+<li><a href="https://github.com/wrong-nebula/rootcause">RootCause — repository ↗</a></li>
+</ul></section><footer class="footer">Technology essay · 13 December 2026 · All explanatory graphics are original, inline SVG or semantic HTML. Figure descriptions and chart data are embedded in the document. Ubuntu is the preferred font, with system font fallbacks when it is unavailable.</footer></article></main>
+<script type="application/json" id="machine-readable-article-data">{
+  "article_title": "When the interface stops being the application",
+  "date": "2026-12-13",
+  "figures": [
+    {
+      "id": "hero",
+      "kind": "conceptual",
+      "nodes": [
+        "AI agent",
+        "Geometry engine",
+        "Document engine",
+        "Rendering engine",
+        "Analytics engine"
+      ],
+      "edges": [
+        {
+          "from": "AI agent",
+          "to": "Geometry engine"
+        },
+        {
+          "from": "AI agent",
+          "to": "Document engine"
+        },
+        {
+          "from": "AI agent",
+          "to": "Rendering engine"
+        },
+        {
+          "from": "AI agent",
+          "to": "Analytics engine"
+        }
+      ]
+    },
+    {
+      "id": "flange",
+      "kind": "schematic",
+      "units": "unspecified model units",
+      "dimensions": [
+        4,
+        2,
+        0.4
+      ],
+      "cuts": [
+        {
+          "radius": 0.5,
+          "center": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "radius": 0.25,
+          "center": [
+            -1.4,
+            -0.5,
+            0
+          ]
+        },
+        {
+          "radius": 0.25,
+          "center": [
+            -1.4,
+            0.5,
+            0
+          ]
+        },
+        {
+          "radius": 0.25,
+          "center": [
+            1.4,
+            -0.5,
+            0
+          ]
+        },
+        {
+          "radius": 0.25,
+          "center": [
+            1.4,
+            0.5,
+            0
+          ]
+        }
+      ],
+      "note": "Illustrative SVG, not an actual Sculta render."
+    },
+    {
+      "id": "sculta-benchmarks",
+      "kind": "project-reported data",
+      "source": "https://github.com/wrong-nebula/sculta#benchmarks",
+      "baseline": "Headless Blender 5.3 using bpy",
+      "independently_reproduced": false,
+      "measurements": [
+        {
+          "metric": "installation footprint",
+          "unit": "MB",
+          "blender": 953,
+          "sculta_approx": 1.7,
+          "sculta_range": [
+            1.7,
+            1.8
+          ]
+        },
+        {
+          "metric": "cold start evaluation plus GLB export",
+          "unit": "ms",
+          "blender": 1306.8,
+          "sculta": 15.3
+        },
+        {
+          "metric": "aggregate completion tokens",
+          "unit": "tokens",
+          "blender": 294661,
+          "sculta": 84551,
+          "paired_trials": 67
+        },
+        {
+          "metric": "pass within three attempts",
+          "unit": "percent",
+          "blender": 79.1,
+          "sculta": 95.5,
+          "paired_trials": 67
+        }
+      ]
+    },
+    {
+      "id": "architecture",
+      "kind": "reference architecture",
+      "nodes": [
+        "Human",
+        "AI agent",
+        "Editor / viewer",
+        "Semantic interface",
+        "Domain engine",
+        "Validation",
+        "Rendering",
+        "Versioned domain model"
+      ],
+      "edges": [
+        [
+          "Human",
+          "Editor / viewer"
+        ],
+        [
+          "AI agent",
+          "Semantic interface"
+        ],
+        [
+          "Editor / viewer",
+          "Domain engine"
+        ],
+        [
+          "Semantic interface",
+          "Domain engine"
+        ],
+        [
+          "Domain engine",
+          "Validation"
+        ],
+        [
+          "Domain engine",
+          "Rendering"
+        ],
+        [
+          "Domain engine",
+          "Versioned domain model"
+        ]
+      ]
+    },
+    {
+      "id": "engineering-loop",
+      "kind": "iterative process",
+      "steps": [
+        "Think",
+        "Specify",
+        "Generate",
+        "Validate",
+        "Iterate"
+      ],
+      "feedback": "Failed validation returns to specify or generate."
+    },
+    {
+      "id": "orchestration",
+      "kind": "hypothetical workflow",
+      "nodes": [
+        "Product brief",
+        "AI agent",
+        "Sculta",
+        "Jolteon",
+        "Clipen",
+        "LogiSheets",
+        "pptx-nova / xdoc"
+      ],
+      "edges": [
+        [
+          "Product brief",
+          "AI agent"
+        ],
+        [
+          "AI agent",
+          "Sculta"
+        ],
+        [
+          "AI agent",
+          "Clipen"
+        ],
+        [
+          "AI agent",
+          "LogiSheets"
+        ],
+        [
+          "Sculta",
+          "Jolteon"
+        ],
+        [
+          "Jolteon",
+          "pptx-nova / xdoc"
+        ],
+        [
+          "Clipen",
+          "pptx-nova / xdoc"
+        ],
+        [
+          "LogiSheets",
+          "pptx-nova / xdoc"
+        ]
+      ],
+      "integrated_or_tested": false
+    }
+  ],
+  "catalogue": [
+    {
+      "name": "OfficeCLI",
+      "id": "officecli",
+      "classification": "Engine-first",
+      "scope": "Word, Excel and PowerPoint",
+      "interface": "CLI, MCP, agent skill; path-based objects and JSON batches",
+      "runtime": "Self-contained .NET executable; built-in renderer",
+      "artifacts": "DOCX, XLSX, PPTX; HTML / PNG previews",
+      "boundary": "A broad format surface is not the same as complete Office feature coverage. Check fidelity for advanced objects, layout and round trips.",
+      "source": "https://github.com/iOfficeAI/OfficeCLI"
+    },
+    {
+      "name": "pptx-nova / xdoc",
+      "id": "pptx-nova",
+      "classification": "Agent skill + engine",
+      "scope": "Editable presentation engineering",
+      "interface": "Agent skill; xdoc CLI and declarative JSON patches",
+      "runtime": "Separate native xdoc runtime; integrated preview and PDF output",
+      "artifacts": "Editable PPTX, previews, PDF, diagnostic sidecars",
+      "boundary": "The skill and runtime are separate installations. Existing deck fidelity depends on supported features and fonts; verify runtime licensing separately.",
+      "source": "https://github.com/hustcer/pptx-nova"
+    },
+    {
+      "name": "LogiSheets",
+      "id": "logisheets",
+      "classification": "Hybrid editor",
+      "scope": "Semantic spreadsheets",
+      "interface": "MCP, SDK / toolkit, editor; semantic blocks and typed fields",
+      "runtime": "Rust core with web-facing components; dependency-tracked calculation",
+      "artifacts": "Native XLSX, structured block data",
+      "boundary": "Advanced Excel behaviour and export fidelity must be tested. Semantic addressing depends on defining meaningful blocks and schemas.",
+      "source": "https://github.com/logisky/LogiSheets"
+    },
+    {
+      "name": "SuperDoc",
+      "id": "superdoc",
+      "classification": "Hybrid editor",
+      "scope": "Word document editing and review",
+      "interface": "SDK, CLI, MCP and embeddable browser editor",
+      "runtime": "OOXML document model and layout engine; browser-free headless execution",
+      "artifacts": "Editable DOCX, tracked changes and operation receipts",
+      "boundary": "AGPLv3 or commercial licensing; exact rendering and preservation depend on the document and supported features. Review mutation receipts.",
+      "source": "https://github.com/superdoc/docx-editor"
+    },
+    {
+      "name": "Foldly",
+      "id": "foldly",
+      "classification": "Hybrid editor",
+      "scope": "Rust document engine and workspace",
+      "interface": "CLI, document API, MCP, embeddable editors",
+      "runtime": "Rust format handlers; separate Node-based collaboration and web services",
+      "artifacts": "Office documents, PDF, Markdown; workspace whiteboards",
+      "boundary": "The CLI is native, but the complete workspace is not a single dependency-free executable. Some exports require fonts or browser layout. Native-format coverage is partial.",
+      "source": "https://github.com/RainLib/Foldly"
+    },
+    {
+      "name": "Clipen",
+      "id": "clipen",
+      "classification": "Engine-first",
+      "scope": "Vector illustration and 2D CAD",
+      "interface": "CLI, MCP, WASM, Clipen-Pipe; optional browser studio",
+      "runtime": "Pure Rust; zero external crates according to the project",
+      "artifacts": "SVG, Illustrator .ai, PNG and other documented vector / raster formats",
+      "boundary": "Not a complete Illustrator or engineering CAD replacement. Test exact curve geometry and supported .ai round trips.",
+      "source": "https://github.com/wrong-nebula/clipen"
+    },
+    {
+      "name": "Gimpish",
+      "id": "gimpish",
+      "classification": "Hybrid editor",
+      "scope": "Layered image composition",
+      "interface": "CLI, scene.json, local web editor and render endpoints",
+      "runtime": "Canvas / SVG rendering; Node and Electron runtime",
+      "artifacts": "PNG, JPEG, WebP; editable .gimpish bundle",
+      "boundary": "Focuses on composition rather than the full Photoshop or GIMP editing surface. Local background removal downloads a model; headless rendering uses Electron.",
+      "source": "https://github.com/jvanderberg/gimpish"
+    },
+    {
+      "name": "OpenPencil",
+      "id": "openpencil",
+      "classification": "Hybrid editor",
+      "scope": "UI and product design",
+      "interface": "CLI, MCP, agent skill, graphical editor",
+      "runtime": "Shared design document and layout engine",
+      "artifacts": "Design documents, .fig operations and exported assets",
+      "boundary": "It retains a substantial graphical editor. Figma interoperability and layout fidelity must be checked for the specific document and feature.",
+      "source": "https://github.com/open-pencil/open-pencil"
+    },
+    {
+      "name": "Glyphic",
+      "id": "glyphic",
+      "classification": "Engine-first",
+      "scope": "Technical and business diagrams",
+      "interface": "Typed JSON, core API, MCP",
+      "runtime": "Schema validation, layout adapters and SVG rendering",
+      "artifacts": "SVG and PNG; reusable source JSON",
+      "boundary": "Schema validity does not prove that the architecture or business logic represented is correct. Custom visual requirements may exceed supported diagram types.",
+      "source": "https://github.com/MS-Teja/Glyphic"
+    },
+    {
+      "name": "MakeMyClip Editor",
+      "id": "makemyclip",
+      "classification": "Hybrid editor",
+      "scope": "Video editing and post-production",
+      "interface": "CLI, MCP, browser timeline, agent skill",
+      "runtime": "TypeScript / Node, FFmpeg; optional whisper.cpp transcription",
+      "artifacts": "Rendered video; timeline exports for Final Cut Pro, DaVinci Resolve and Premiere Pro",
+      "boundary": "It is not a complete professional NLE. The documented API is pre-1.0; verify project interchange, codecs and timing. Transcription requires a separate local component.",
+      "source": "https://github.com/MakeMyClip/editor"
+    },
+    {
+      "name": "Muser",
+      "id": "muser",
+      "classification": "Engine-first",
+      "scope": "Music arrangement and audio rendering",
+      "interface": "Project JSON, CLI, MCP, optional viewer",
+      "runtime": "Rust audio engine using manguebyte; supports selected plugin formats",
+      "artifacts": "WAV, MIDI and other documented audio outputs; editable project JSON",
+      "boundary": "The engine performs audio processing, not musical judgment. Instruments, third-party plugins and production fidelity depend on the installed environment.",
+      "source": "https://github.com/claw-works/muser"
+    },
+    {
+      "name": "Hullyeah",
+      "id": "hullyeah",
+      "classification": "Engine-first",
+      "scope": "Mesh conditioning and physical geometry",
+      "interface": "CLI, MCP, WASM",
+      "runtime": "Pure Rust; optional GPU baking",
+      "artifacts": "Conditioned GLB / mesh assets; physics and collision exports",
+      "boundary": "Mesh repair and simplification may change geometry; inspect the result against dimensional and topology requirements.",
+      "source": "https://github.com/wrong-nebula/hullyeah"
+    },
+    {
+      "name": "BoneDry",
+      "id": "bonedry",
+      "classification": "Engine-first",
+      "scope": "Rigging, animation and kinematics",
+      "interface": "CLI, MCP, WASM; BoneDry-Pipe",
+      "runtime": "Pure-Rust headless engine with CPU previews",
+      "artifacts": "Rigs, animation clips, physics descriptions and rendered contact sheets",
+      "boundary": "Constraint and animation fidelity require validation. A motion engine is not a full Maya or Blender animation suite.",
+      "source": "https://github.com/wrong-nebula/bonedry"
+    },
+    {
+      "name": "Jolteon",
+      "id": "jolteon",
+      "classification": "Engine-first",
+      "scope": "Lighting and physically based rendering",
+      "interface": "CLI, MCP, WASM; Jolteon-Pipe",
+      "runtime": "Rust CPU renderer; optional Metal and Vulkan backends",
+      "artifacts": "Rendered images and diagnostic outputs",
+      "boundary": "CPU and GPU performance depends on scene complexity, materials and target hardware. It does not imply full render-engine compatibility.",
+      "source": "https://github.com/wrong-nebula/jolteon"
+    },
+    {
+      "name": "RootCause",
+      "id": "rootcause",
+      "classification": "Engine-first",
+      "scope": "Procedural nature and environments",
+      "interface": "CLI, MCP, WASM; RootCause-Pipe",
+      "runtime": "Pure-Rust procedural generation engine",
+      "artifacts": "GLB, heightfields, instances and other engine-ready assets",
+      "boundary": "Procedural plausibility and seed reproducibility are not guarantees of real-world geographic or botanical accuracy for every scene.",
+      "source": "https://github.com/wrong-nebula/rootcause"
+    }
+  ]
+}</script>
+</body>
+</html>
